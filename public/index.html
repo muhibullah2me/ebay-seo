@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>eBay Scout — SEO & Product Hunter</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-icon"><i class="fa-solid fa-magnifying-glass-chart"></i></div>
+      <div>
+        <div class="logo-name">eBay Scout</div>
+        <div class="logo-sub">SEO &amp; Product Hunter</div>
+      </div>
+    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tab="dashboard">
+        <i class="fa-solid fa-gauge-high"></i><span>Dashboard</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="trending">
+        <i class="fa-solid fa-fire-flame-curved"></i><span>Trending Products</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="keywords">
+        <i class="fa-solid fa-tags"></i><span>Keyword Research</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="opportunities">
+        <i class="fa-solid fa-trophy"></i><span>Opportunities</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="search">
+        <i class="fa-solid fa-search"></i><span>Product Lookup</span>
+      </a>
+      <a href="#" class="nav-item" data-tab="charts">
+        <i class="fa-solid fa-chart-bar"></i><span>Analytics</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="api-status" id="apiStatus">
+        <span class="dot dot-loading"></span>
+        <span id="apiStatusText">Connecting…</span>
+      </div>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="main-wrap">
+    <!-- TOPBAR -->
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+      <div class="topbar-center">
+        <select id="categoryFilter" class="cat-select">
+          <option value="">All categories</option>
+          <option value="58058">Electronics</option>
+          <option value="11450">Fashion</option>
+          <option value="11700">Home &amp; Garden</option>
+          <option value="1">Collectibles</option>
+          <option value="220">Toys &amp; Hobbies</option>
+          <option value="888">Sporting Goods</option>
+          <option value="26395">Health &amp; Beauty</option>
+          <option value="6000">Auto Parts</option>
+        </select>
+      </div>
+      <div class="topbar-right">
+        <button class="btn-refresh" id="globalRefresh">
+          <i class="fa-solid fa-rotate"></i> Refresh
+        </button>
+      </div>
+    </header>
+
+    <!-- CONTENT AREA -->
+    <main class="content">
+
+      <!-- ── DASHBOARD TAB ── -->
+      <section id="tab-dashboard" class="tab-section active">
+        <div class="page-header">
+          <h1>Dashboard</h1>
+          <p class="page-sub">Live overview of your eBay market intelligence</p>
+        </div>
+
+        <div class="metrics-grid" id="dashMetrics">
+          <div class="metric-card skeleton"></div>
+          <div class="metric-card skeleton"></div>
+          <div class="metric-card skeleton"></div>
+          <div class="metric-card skeleton"></div>
+        </div>
+
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-fire-flame-curved" style="color:#ef4444"></i> Top trending now</h2>
+            </div>
+            <div id="dashTrendList"><div class="loading-placeholder"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading…</div></div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <h2><i class="fa-solid fa-trophy" style="color:#f59e0b"></i> Best opportunities</h2>
+            </div>
+            <div id="dashOppList"><div class="loading-placeholder"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading…</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ── TRENDING TAB ── -->
+      <section id="tab-trending" class="tab-section">
+        <div class="page-header">
+          <h1><i class="fa-solid fa-fire-flame-curved" style="color:#ef4444"></i> Trending Products</h1>
+          <p class="page-sub">Most active product searches on eBay right now</p>
+        </div>
+        <div class="card">
+          <div id="trendingContent"><div class="loading-placeholder"><i class="fa-solid fa-circle-notch fa-spin"></i> Fetching from eBay…</div></div>
+        </div>
+      </section>
+
+      <!-- ── KEYWORDS TAB ── -->
+      <section id="tab-keywords" class="tab-section">
+        <div class="page-header">
+          <h1><i class="fa-solid fa-tags"></i> Keyword Research</h1>
+          <p class="page-sub">Volume and competition analysis for trending terms</p>
+        </div>
+        <div class="card">
+          <div id="keywordsContent"><div class="loading-placeholder"><i class="fa-solid fa-circle-notch fa-spin"></i> Loading keywords…</div></div>
+        </div>
+      </section>
+
+      <!-- ── OPPORTUNITIES TAB ── -->
+      <section id="tab-opportunities" class="tab-section">
+        <div class="page-header">
+          <h1><i class="fa-solid fa-trophy" style="color:#f59e0b"></i> Opportunities</h1>
+          <p class="page-sub">Low competition, high demand niches — ready to enter</p>
+        </div>
+        <div class="card">
+          <div id="oppsContent"><div class="loading-placeholder"><i class="fa-solid fa-circle-notch fa-spin"></i> Analyzing market…</div></div>
+        </div>
+      </section>
+
+      <!-- ── SEARCH TAB ── -->
+      <section id="tab-search" class="tab-section">
+        <div class="page-header">
+          <h1><i class="fa-solid fa-search"></i> Product Lookup</h1>
+          <p class="page-sub">Deep dive into any product's market data</p>
+        </div>
+        <div class="card">
+          <div class="search-bar">
+            <input type="text" id="searchInput" placeholder="Search any product, e.g. wireless earbuds, vintage watch…" />
+            <button id="searchBtn" class="btn-primary">
+              <i class="fa-solid fa-search"></i> Search
+            </button>
+          </div>
+          <div id="searchResult"></div>
+        </div>
+      </section>
+
+      <!-- ── CHARTS TAB ── -->
+      <section id="tab-charts" class="tab-section">
+        <div class="page-header">
+          <h1><i class="fa-solid fa-chart-bar"></i> Analytics</h1>
+          <p class="page-sub">Competition vs demand and price distribution</p>
+        </div>
+        <div class="two-col">
+          <div class="card">
+            <div class="card-header"><h2>Competition vs Demand</h2></div>
+            <div style="position:relative;height:300px;">
+              <canvas id="compChart"></canvas>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header"><h2>Price Distribution</h2></div>
+            <div style="position:relative;height:300px;">
+              <canvas id="priceChart"></canvas>
+            </div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h2>Keyword Volume Comparison</h2></div>
+          <div style="position:relative;height:260px;">
+            <canvas id="kwChart"></canvas>
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast"></div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
